@@ -6,8 +6,7 @@
 #                 agente (ejecuciones y pasos). Se inicializa con db/init.sql.
 #   agente        API del agente (FastAPI + OpenAI): router, especialistas,
 #                 cadena de prompts y aprobación del vendedor. Puerto 8002.
-#
-# Próximo servicio: frontend (React).
+#   frontend      Aplicación web (React + nginx) en http://localhost:8080.
 
 services:
   db:
@@ -65,6 +64,13 @@ services:
       # sigue vivo y responde con un error claro (caso de prueba 5).
       clasificador:
         condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      - agente
 
 volumes:
   pgdata:
