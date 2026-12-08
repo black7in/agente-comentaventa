@@ -2,10 +2,29 @@
 #   clasificador  servicio de predicción del primer parcial (ComentaVenta IA),
 #                 construido sin cambios desde el tag `entrega-final`.
 #                 El agente lo usa como herramienta vía POST /api/predict.
+#   db            PostgreSQL: catálogo, políticas de la tienda y registro del
+#                 agente (ejecuciones y pasos). Se inicializa con db/init.sql.
 #
-# Próximos servicios: agente (FastAPI + OpenAI), db (PostgreSQL), frontend (React).
+# Próximos servicios: agente (FastAPI + OpenAI), frontend (React).
 
 services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: agente
+      POSTGRES_PASSWORD: agente
+      POSTGRES_DB: agente
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "${DB_PORT:-5434}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agente -d agente"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
   clasificador:
     # Proyecto base: https://github.com/JOVAS45/comentaVentaAI
     # tag entrega-final -> commit 92509d1f7012cc07421f557aa52181dd1ad235df
@@ -25,3 +44,6 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+
+volumes:
+  pgdata:
