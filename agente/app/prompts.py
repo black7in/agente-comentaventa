@@ -33,7 +33,7 @@ Responde SOLO un objeto JSON con estas claves:
 - "talla": texto o null.
 - "color": texto o null.
 - "cantidad": entero de 1 a 5 (1 si no lo dice).
-- "tema_politica": uno de pago, envio, garantia, devolucion, originalidad, confianza; o null.
+- "tema_politica": uno de pago, envio, garantia, devolucion, originalidad, confianza, precio; o null.
   Obligatorio en las rutas pago_envio y objecion.
 - "pregunta_aclaratoria": pregunta corta para el cliente, o null. Obligatoria en pedir_info."""
 

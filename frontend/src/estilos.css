@@ -187,3 +187,33 @@ tr:last-child td { border-bottom: none; }
   .paso-tipo { width: auto; }
   .paso-meta { display: none; }
 }
+
+/* === Modo Live === */
+.en-vivo { display: flex; align-items: center; font-weight: 600; color: var(--peligro); }
+.punto-estado.vivo { background: var(--peligro); animation: pulso 1.5s infinite; }
+@keyframes pulso { 50% { opacity: 0.3; } }
+.espacio-arriba { margin-top: 12px; }
+.contadores { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.contador-live { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 12px 14px; }
+.contador-live .numero { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; }
+.contador-live .nombre { font-size: 0.78rem; color: var(--texto-tenue); }
+.contador-live.destacado { border-color: #f59e0b88; }
+.contador-live.destacado .numero { color: var(--advertencia); }
+.contadores .limite { grid-column: 1 / -1; }
+.live-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.feed { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 560px; overflow-y: auto; }
+.feed-item { background: var(--fondo); border: 1px solid var(--borde); border-radius: var(--radio-sm); padding: 8px 12px; }
+.feed-item.clicable { cursor: pointer; }
+.feed-item.clicable:hover { border-color: var(--texto-tenue); }
+.feed-item.seleccionado { border-color: var(--acento); }
+.feed-item .autor { font-size: 0.78rem; color: var(--texto-tenue); }
+.feed-item .meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 0.78rem; margin-top: 4px; }
+.stack-chico { display: flex; flex-direction: column; gap: 10px; max-height: 560px; overflow-y: auto; margin-top: 8px; }
+.pendiente { background: var(--fondo); border: 1px solid #f59e0b55; border-radius: var(--radio-sm); padding: 10px 12px; }
+.pendiente .propuesta { margin: 8px 0; }
+.boton-chico { padding: 6px 12px; font-size: 0.85rem; }
+
+@media (max-width: 900px) {
+  .live-grid { grid-template-columns: 1fr; }
+  .contadores { grid-template-columns: repeat(3, 1fr); }
+}

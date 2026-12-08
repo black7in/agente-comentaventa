@@ -15,6 +15,11 @@ class Config:
     timeout_clasificador_s: float
     timeout_llm_s: float
     max_caracteres: int
+    # Modo Live: límites por sesión para acotar el costo y la carga.
+    live_max_comentarios: int
+    live_max_cola: int
+    live_procesadores: int
+    live_demo_intervalo_s: float
 
 
 def _entero(nombre: str, defecto: int) -> int:
@@ -31,4 +36,8 @@ CONFIG = Config(
     timeout_clasificador_s=float(os.getenv("TIMEOUT_CLASIFICADOR_S", 5)),
     timeout_llm_s=float(os.getenv("TIMEOUT_LLM_S", 20)),
     max_caracteres=300,  # el mismo máximo que acepta el clasificador
+    live_max_comentarios=_entero("LIVE_MAX_COMENTARIOS", 50),
+    live_max_cola=_entero("LIVE_MAX_COLA", 10),
+    live_procesadores=_entero("LIVE_PROCESADORES", 2),
+    live_demo_intervalo_s=float(os.getenv("LIVE_DEMO_INTERVALO_S", 3)),
 )

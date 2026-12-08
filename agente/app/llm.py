@@ -10,6 +10,10 @@ class ErrorLLM(Exception):
     """El modelo de lenguaje no respondió o devolvió algo inválido."""
 
 
+class FormatoInvalido(ErrorLLM):
+    """El modelo respondió, pero su salida no cumple el esquema esperado."""
+
+
 _cliente = (openai.OpenAI(api_key=CONFIG.openai_api_key, timeout=CONFIG.timeout_llm_s, max_retries=1)
             if CONFIG.openai_api_key else None)
 

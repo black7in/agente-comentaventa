@@ -5,7 +5,7 @@ import httpx
 from .config import CONFIG
 from .db import consultar, pool
 
-TEMAS_POLITICA = ("pago", "envio", "garantia", "devolucion", "originalidad", "confianza")
+TEMAS_POLITICA = ("pago", "envio", "garantia", "devolucion", "originalidad", "confianza", "precio")
 
 
 class ServicioNoDisponible(Exception):

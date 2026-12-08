@@ -39,3 +39,10 @@ export const api = {
   productos: () => pedir("/productos"),
   pedidos: () => pedir("/pedidos"),
 };
+
+/** Abre el WebSocket del modo Live. `usuario` puede ser "@usuario", el link del
+ *  live o "demo" para el live simulado. */
+export function abrirLive(usuario) {
+  const protocolo = window.location.protocol === "https:" ? "wss" : "ws";
+  return new WebSocket(`${protocolo}://${window.location.host}/api/live/${encodeURIComponent(usuario)}`);
+}

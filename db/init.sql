@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS productos (
 CREATE TABLE IF NOT EXISTS politicas (
     id        SERIAL PRIMARY KEY,
     tema      TEXT NOT NULL CHECK (tema IN
-              ('pago', 'envio', 'garantia', 'originalidad', 'devolucion', 'confianza')),
+              ('pago', 'envio', 'garantia', 'originalidad', 'devolucion', 'confianza', 'precio')),
     seccion   TEXT NOT NULL UNIQUE,
     contenido TEXT NOT NULL
 );
@@ -129,4 +129,6 @@ INSERT INTO politicas (tema, seccion, contenido) VALUES
     ('originalidad', 'Originalidad de productos',
      'Los productos de tecnología son originales con caja sellada. La ropa y el calzado son de marca propia, no réplicas de marcas conocidas.'),
     ('confianza', 'Seguimiento del pedido',
-     'Cada envío tiene número de guía que mandamos por WhatsApp el mismo día. Tenemos tienda física en la zona Miraflores, La Paz, donde puedes verificar los productos.');
+     'Cada envío tiene número de guía que mandamos por WhatsApp el mismo día. Tenemos tienda física en la zona Miraflores, La Paz, donde puedes verificar los productos.'),
+    ('precio', 'Precios y calidad',
+     'Nuestros precios incluyen revisión del producto en video antes del envío y cambio de talla o color en 7 días. En tecnología hay 3 meses de garantía, que no tienen los productos de mercado. Comprando 2 o más productos en el mismo live el envío es gratis.');

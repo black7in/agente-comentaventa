@@ -1,0 +1,113 @@
+{
+  "id": 54,
+  "fecha": "2026-12-08T19:38:16.559828+00:00",
+  "origen": "prueba",
+  "comentario": "cuanto sale?",
+  "usuario": "luis",
+  "clase_modelo": "Pregunta",
+  "probabilidad_modelo": 0.677,
+  "ruta": "pedir_info",
+  "motivo_ruta": "El comentario solicita información sobre el precio de un producto.",
+  "parametros": {
+    "color": null,
+    "talla": null,
+    "cantidad": 1,
+    "tema_politica": null,
+    "numero_producto": null,
+    "pregunta_aclaratoria": "¿De qué producto te gustaría saber el precio?"
+  },
+  "hechos": null,
+  "accion": "pedir_info",
+  "estado": "pendiente_aprobacion",
+  "respuesta_propuesta": "@luis ¿De qué producto te gustaría saber el precio?",
+  "fuente": null,
+  "respuesta_final": null,
+  "llamadas_llm": 1,
+  "llamadas_herramienta": 1,
+  "error": null,
+  "finalizada": null,
+  "pasos": [
+    {
+      "orden": 1,
+      "fecha": "2026-12-08T19:38:16.595228+00:00",
+      "tipo": "herramienta",
+      "nombre": "clasificar_comentario",
+      "entrada": {
+        "texto": "cuanto sale?"
+      },
+      "salida": {
+        "clase": "Pregunta",
+        "probabilidad": 0.677,
+        "probabilidades": {
+          "Otros": 0.0051,
+          "Pedido": 0.0262,
+          "Objecion": 0.0439,
+          "Pregunta": 0.677,
+          "PagoEnvio": 0.2478
+        },
+        "version_modelo": "20261103-042035"
+      },
+      "error": null,
+      "duracion_ms": 10
+    },
+    {
+      "orden": 2,
+      "fecha": "2026-12-08T19:38:18.294310+00:00",
+      "tipo": "llm",
+      "nombre": "router",
+      "entrada": {
+        "mensaje": "{\"comentario\": \"cuanto sale?\", \"clase_modelo\": \"Pregunta\", \"probabilidad\": 0.677}"
+      },
+      "salida": {
+        "ruta": "pregunta",
+        "color": null,
+        "talla": null,
+        "motivo": "El comentario solicita información sobre el precio de un producto.",
+        "cantidad": 1,
+        "tema_politica": null,
+        "numero_producto": null,
+        "pregunta_aclaratoria": "¿De qué producto te gustaría saber el precio?"
+      },
+      "error": null,
+      "duracion_ms": 1648
+    },
+    {
+      "orden": 3,
+      "fecha": "2026-12-08T19:38:18.537795+00:00",
+      "tipo": "validacion",
+      "nombre": "guardas_router",
+      "entrada": {
+        "ruta": "pregunta",
+        "color": null,
+        "talla": null,
+        "motivo": "El comentario solicita información sobre el precio de un producto.",
+        "cantidad": 1,
+        "tema_politica": null,
+        "numero_producto": null,
+        "pregunta_aclaratoria": "¿De qué producto te gustaría saber el precio?"
+      },
+      "salida": {
+        "ruta": "pedir_info"
+      },
+      "error": null,
+      "duracion_ms": null
+    },
+    {
+      "orden": 4,
+      "fecha": "2026-12-08T19:38:18.575098+00:00",
+      "tipo": "router",
+      "nombre": "pedir_info",
+      "entrada": {
+        "clase_modelo": "Pregunta",
+        "probabilidad": 0.677
+      },
+      "salida": {
+        "ruta": "pedir_info",
+        "motivo": "El comentario solicita información sobre el precio de un producto.",
+        "coincide_con_modelo": false
+      },
+      "error": null,
+      "duracion_ms": null
+    }
+  ]
+}

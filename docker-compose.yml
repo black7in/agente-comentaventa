@@ -55,6 +55,7 @@ services:
       CLASIFICADOR_URL: http://clasificador:8000
       MAX_LLAMADAS_LLM: ${MAX_LLAMADAS_LLM:-2}
       MAX_LLAMADAS_HERRAMIENTA: ${MAX_LLAMADAS_HERRAMIENTA:-3}
+      LIVE_MAX_COMENTARIOS: ${LIVE_MAX_COMENTARIOS:-50}
     ports:
       - "${AGENTE_PORT:-8002}:8000"
     depends_on:

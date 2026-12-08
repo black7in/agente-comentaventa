@@ -1,20 +1,20 @@
 """API del agente. La aplicación web (y el modo live) usan estos endpoints."""
 import logging
-import re
 from contextlib import asynccontextmanager
 from typing import Literal
 
 import httpx
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, WebSocket
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from . import agente, herramientas, llm
+from . import agente, herramientas, live, llm
 from .config import CONFIG
 from .db import consultar, pool
+from .validacion import validar_texto
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
-LETRAS = re.compile(r"[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]")
+logging.getLogger("httpx").setLevel(logging.WARNING)  # TikTokLive hace muchas peticiones
 
 
 @asynccontextmanager
@@ -27,17 +27,6 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="Agente ComentaVenta", version="0.1.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"],
                    allow_methods=["*"], allow_headers=["*"])
-
-
-def validar_texto(valor: str) -> str:
-    valor = valor.strip()
-    if not valor:
-        raise ValueError("El comentario está vacío.")
-    if len(valor) > CONFIG.max_caracteres:
-        raise ValueError(f"El comentario tiene {len(valor)} caracteres; el máximo es {CONFIG.max_caracteres}.")
-    if not LETRAS.search(valor):
-        raise ValueError("El comentario no contiene palabras.")
-    return valor
 
 
 class ComentarioEntrada(BaseModel):
@@ -78,7 +67,8 @@ def health():
     return {"estado": "ok", "clasificador": clasificador,
             "llm_configurado": llm.configurado(), "modelo_llm": CONFIG.openai_model,
             "limites": {"llamadas_llm": CONFIG.max_llamadas_llm,
-                        "llamadas_herramienta": CONFIG.max_llamadas_herramienta}}
+                        "llamadas_herramienta": CONFIG.max_llamadas_herramienta,
+                        "live_comentarios_por_sesion": CONFIG.live_max_comentarios}}
 
 
 @app.post("/api/agente/comentarios", status_code=201, tags=["agente"])
@@ -124,3 +114,10 @@ def pedidos():
         "SELECT pe.id, pe.fecha, pe.ejecucion_id, pr.numero, pr.nombre, pe.usuario, pe.talla, "
         "pe.color, pe.cantidad, pe.precio_unitario, pe.estado "
         "FROM pedidos pe JOIN productos pr ON pr.id = pe.producto_id ORDER BY pe.id DESC")
+
+
+@app.websocket("/api/live/{usuario}")
+async def modo_live(websocket: WebSocket, usuario: str):
+    """Procesa con el agente los comentarios de un live de TikTok (o de la demo
+    con usuario 'demo'). Ver app/live.py para el protocolo de mensajes."""
+    await live.manejar(websocket, usuario)

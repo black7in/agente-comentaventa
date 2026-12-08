@@ -18,13 +18,13 @@ from pydantic import BaseModel, Field, ValidationError
 from . import herramientas, llm, prompts
 from .db import consultar
 from .herramientas import ServicioNoDisponible, StockInsuficiente
-from .llm import ErrorLLM
+from .llm import ErrorLLM, FormatoInvalido
 from .registro import LimiteExcedido, Traza
 
 log = logging.getLogger("agente")
 
 Ruta = Literal["pedido", "pregunta", "pago_envio", "objecion", "pedir_info", "ignorar", "fuera_alcance"]
-Tema = Literal["pago", "envio", "garantia", "devolucion", "originalidad", "confianza"]
+Tema = Literal["pago", "envio", "garantia", "devolucion", "originalidad", "confianza", "precio"]
 
 PREGUNTA_PRODUCTO = "¿De qué producto me hablas? Dime su número y te ayudo 😊"
 TEMA_POR_DEFECTO = {"pago_envio": "envio", "objecion": "confianza"}
@@ -33,6 +33,9 @@ MENSAJES_ERROR = {
     ServicioNoDisponible: ("El servicio de predicción (modelo del primer parcial) no está disponible, "
                            "así que el agente no pudo clasificar el comentario. Respóndelo manualmente "
                            "o vuelve a intentarlo en unos segundos."),
+    # FormatoInvalido va antes que ErrorLLM porque es su subclase.
+    FormatoInvalido: ("El modelo de lenguaje devolvió una respuesta con formato inválido y no se generó "
+                      "ninguna propuesta. Responde este comentario manualmente."),
     ErrorLLM: ("El modelo de lenguaje no respondió correctamente y no se generó ninguna respuesta. "
                "Revisa OPENAI_API_KEY o vuelve a intentarlo."),
     LimiteExcedido: "La ejecución se detuvo porque alcanzó el límite de llamadas permitido.",
@@ -87,6 +90,7 @@ def _procesar(traza: Traza, comentario: str, usuario: str | None) -> None:
     entrada = prompts.entrada_router(comentario, clasificacion)
     crudo = traza.ejecutar("llm", "router", {"mensaje": entrada},
                            lambda: llm.pedir_json(prompts.ROUTER.format(catalogo=catalogo), entrada))
+    crudo = _sanear_router(crudo, traza)
     decision = _guardas_router(_validar(DecisionRouter, crudo, traza, "router"), traza)
     traza.paso("router", decision.ruta,
                entrada={"clase_modelo": clasificacion["clase"], "probabilidad": clasificacion["probabilidad"]},
@@ -172,7 +176,18 @@ def _validar(modelo, crudo: dict, traza: Traza, nombre: str):
         return modelo.model_validate(crudo)
     except ValidationError as exc:
         traza.paso("validacion", nombre, entrada=crudo, error=str(exc)[:500])
-        raise ErrorLLM(f"la salida del {nombre} no cumple el formato esperado") from exc
+        raise FormatoInvalido(f"la salida del {nombre} no cumple el formato esperado") from exc
+
+
+def _sanear_router(crudo: dict, traza: Traza) -> dict:
+    """Un tema de política inventado por el LLM no aborta la ejecución: se
+    descarta y luego la guarda aplica el tema por defecto de la ruta."""
+    tema = crudo.get("tema_politica")
+    if tema is not None and tema not in herramientas.TEMAS_POLITICA:
+        traza.paso("validacion", "tema_desconocido", entrada={"tema_politica": tema},
+                   salida={"tema_politica": None}, error=f"tema '{tema}' no existe en las políticas")
+        crudo = {**crudo, "tema_politica": None}
+    return crudo
 
 
 def _guardas_router(decision: DecisionRouter, traza: Traza) -> DecisionRouter:

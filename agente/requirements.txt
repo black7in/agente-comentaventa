@@ -1,7 +1,11 @@
-fastapi==0.115.5
+fastapi==0.116.1
 uvicorn[standard]==0.32.1
-pydantic==2.9.2
+pydantic==2.11.7
 psycopg[binary]==3.2.3
 psycopg-pool==3.2.4
-httpx==0.27.2
+httpx==0.28.1
 openai==1.58.1
+
+# Modo Live: lectura del chat de TikTok (no publica nada).
+# 7.x exige httpx>=0.28.1 y pydantic>=2.11.5 (vía betterproto2).
+TikTokLive==7.0.1

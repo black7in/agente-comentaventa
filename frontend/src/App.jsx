@@ -3,9 +3,11 @@ import { api } from "./api.js";
 import Agente from "./componentes/Agente.jsx";
 import Historial from "./componentes/Historial.jsx";
 import Catalogo from "./componentes/Catalogo.jsx";
+import Live from "./componentes/Live.jsx";
 
 const VISTAS = [
   { id: "agente", nombre: "Agente", icono: "✦" },
+  { id: "live", nombre: "Live", icono: "●" },
   { id: "historial", nombre: "Historial", icono: "☰" },
   { id: "catalogo", nombre: "Catálogo y pedidos", icono: "▦" },
 ];
@@ -38,6 +40,8 @@ export default function App() {
       </aside>
       <main className="contenido">
         {vista === "agente" && <Agente limites={salud?.limites} />}
+        {/* Live queda montado para no cortar la conexión al cambiar de pestaña. */}
+        <div hidden={vista !== "live"}><Live limites={salud?.limites} /></div>
         {vista === "historial" && <Historial limites={salud?.limites} />}
         {vista === "catalogo" && <Catalogo />}
       </main>

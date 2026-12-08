@@ -1,0 +1,167 @@
+{
+  "id": 58,
+  "fecha": "2026-12-08T19:38:46.230712+00:00",
+  "origen": "prueba",
+  "comentario": "cuanto el 3 en M",
+  "usuario": "rosa",
+  "clase_modelo": "Otros",
+  "probabilidad_modelo": 0.4602,
+  "ruta": "pregunta",
+  "motivo_ruta": "El comentario solicita información sobre el precio de un producto específico.",
+  "parametros": {
+    "color": null,
+    "talla": "M",
+    "cantidad": 1,
+    "tema_politica": null,
+    "numero_producto": 3,
+    "pregunta_aclaratoria": null
+  },
+  "hechos": {
+    "faltan": [
+      "color"
+    ],
+    "producto": {
+      "stock": 5,
+      "nombre": "Chamarra de cuero sintético",
+      "numero": 3,
+      "tallas": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colores": [
+        "negro",
+        "café"
+      ],
+      "material": "cuero sintético",
+      "categoria": "ropa",
+      "precio_bs": 280.0
+    },
+    "disponible": true,
+    "solicitado": {
+      "color": null,
+      "talla": "M",
+      "cantidad": 1
+    },
+    "color_valido": null,
+    "talla_valida": true,
+    "puede_separar": false,
+    "producto_existe": true
+  },
+  "accion": "pedir_info",
+  "estado": "pendiente_aprobacion",
+  "respuesta_propuesta": "¡Hola @rosa! La chamarra de cuero sintético en talla M está disponible por 280 Bs. ¿Te gustaría saber qué colores tenemos disponibles? 😊",
+  "fuente": "Producto 3",
+  "respuesta_final": null,
+  "llamadas_llm": 2,
+  "llamadas_herramienta": 2,
+  "error": null,
+  "finalizada": null,
+  "pasos": [
+    {
+      "orden": 1,
+      "fecha": "2026-12-08T19:38:46.268134+00:00",
+      "tipo": "herramienta",
+      "nombre": "clasificar_comentario",
+      "entrada": {
+        "texto": "cuanto el 3 en M"
+      },
+      "salida": {
+        "clase": "Otros",
+        "probabilidad": 0.4602,
+        "probabilidades": {
+          "Otros": 0.4602,
+          "Pedido": 0.1382,
+          "Objecion": 0.1017,
+          "Pregunta": 0.2035,
+          "PagoEnvio": 0.0964
+        },
+        "version_modelo": "20261103-042035"
+      },
+      "error": null,
+      "duracion_ms": 10
+    },
+    {
+      "orden": 2,
+      "fecha": "2026-12-08T19:38:49.719890+00:00",
+      "tipo": "llm",
+      "nombre": "router",
+      "entrada": {
+        "mensaje": "{\"comentario\": \"cuanto el 3 en M\", \"clase_modelo\": \"Otros\", \"probabilidad\": 0.4602}"
+      },
+      "salida": {
+        "ruta": "pregunta",
+        "color": null,
+        "talla": "M",
+        "motivo": "El comentario solicita información sobre el precio de un producto específico.",
+        "cantidad": 1,
+        "tema_politica": null,
+        "numero_producto": 3,
+        "pregunta_aclaratoria": null
+      },
+      "error": null,
+      "duracion_ms": 3401
+    },
+    {
+      "orden": 3,
+      "fecha": "2026-12-08T19:38:49.777581+00:00",
+      "tipo": "router",
+      "nombre": "pregunta",
+      "entrada": {
+        "clase_modelo": "Otros",
+        "probabilidad": 0.4602
+      },
+      "salida": {
+        "ruta": "pregunta",
+        "motivo": "El comentario solicita información sobre el precio de un producto específico.",
+        "coincide_con_modelo": false
+      },
+      "error": null,
+      "duracion_ms": null
+    },
+    {
+      "orden": 4,
+      "fecha": "2026-12-08T19:38:49.826533+00:00",
+      "tipo": "herramienta",
+      "nombre": "buscar_producto",
+      "entrada": {
+        "numero": 3
+      },
+      "salida": {
+        "stock": 5,
+        "nombre": "Chamarra de cuero sintético",
+        "numero": 3,
+        "tallas": [
+          "S",
+          "M",
+          "L"
+        ],
+        "colores": [
+          "negro",
+          "café"
+        ],
+        "material": "cuero sintético",
+        "categoria": "ropa",
+        "precio_bs": 280.0
+      },
+      "error": null,
+      "duracion_ms": 1
+    },
+    {
+      "orden": 5,
+      "fecha": "2026-12-08T19:38:51.926405+00:00",
+      "tipo": "llm",
+      "nombre": "redactor",
+      "entrada": {
+        "mensaje": "{\"comentario\": \"cuanto el 3 en M\", \"usuario\": \"rosa\", \"ruta\": \"pregunta\", \"hechos\": {\"producto_existe\": true, \"producto\": {\"numero\": 3, \"nombre\": \"Chamarra de cuero sintético\", \"categoria\": \"ropa\", \"precio_bs\": 280.0, \"tallas\": [\"S\", \"M\", \"L\"], \"colores\": [\"negro\", \"café\"], \"material\": \"cuero sintético\", \"stock\": 5}, \"solicitado\": {\"talla\": \"M\", \"color\": null, \"cantidad\": 1}, \"talla_valida\": true, \"color_valido\": null, \"faltan\": [\"color\"], \"disponible\": true, \"puede_separar\": false}}"
+      },
+      "salida": {
+        "accion": "pedir_info",
+        "fuente": null,
+        "respuesta": "¡Hola @rosa! La chamarra de cuero sintético en talla M está disponible por 280 Bs. ¿Te gustaría saber qué colores tenemos disponibles? 😊"
+      },
+      "error": null,
+      "duracion_ms": 2075
+    }
+  ]
+}
