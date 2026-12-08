@@ -1,0 +1,1325 @@
+{
+  "version": "20261103-042035",
+  "trained_at": "2026-11-03T04:20:35+00:00",
+  "seed": 42,
+  "labels": [
+    "Pedido",
+    "Objecion",
+    "PagoEnvio",
+    "Pregunta",
+    "Otros"
+  ],
+  "data_source": "postgresql",
+  "dataset": {
+    "cleaning": {
+      "raw_rows": 2607,
+      "missing_values": {
+        "producto": 1011
+      },
+      "empty_texts_removed": 0,
+      "duplicates_removed": 1,
+      "clean_rows": 2606
+    },
+    "eda": {
+      "class_counts": {
+        "Pedido": 360,
+        "Objecion": 265,
+        "PagoEnvio": 252,
+        "Pregunta": 530,
+        "Otros": 1199
+      },
+      "length_words": {
+        "Pedido": {
+          "mean": 4.5,
+          "median": 4.0,
+          "max": 9
+        },
+        "Objecion": {
+          "mean": 7.0,
+          "median": 7.0,
+          "max": 15
+        },
+        "PagoEnvio": {
+          "mean": 5.4,
+          "median": 5.0,
+          "max": 13
+        },
+        "Pregunta": {
+          "mean": 4.8,
+          "median": 5.0,
+          "max": 10
+        },
+        "Otros": {
+          "mean": 4.6,
+          "median": 4.0,
+          "max": 11
+        }
+      },
+      "length_histogram": [
+        {
+          "from": 0,
+          "to": 2,
+          "count": 221
+        },
+        {
+          "from": 3,
+          "to": 5,
+          "count": 1458
+        },
+        {
+          "from": 6,
+          "to": 8,
+          "count": 801
+        },
+        {
+          "from": 9,
+          "to": 11,
+          "count": 119
+        },
+        {
+          "from": 12,
+          "to": 14,
+          "count": 6
+        },
+        {
+          "from": 15,
+          "to": 17,
+          "count": 1
+        }
+      ],
+      "top_words": {
+        "Pedido": [
+          [
+            "yo",
+            116
+          ],
+          [
+            "quiero",
+            92
+          ],
+          [
+            "me",
+            66
+          ],
+          [
+            "porfa",
+            56
+          ],
+          [
+            "mío",
+            56
+          ],
+          [
+            "bs",
+            41
+          ],
+          [
+            "mio",
+            35
+          ],
+          [
+            "negro",
+            24
+          ],
+          [
+            "guardas",
+            24
+          ],
+          [
+            "separas",
+            22
+          ],
+          [
+            "emojiinteres",
+            21
+          ],
+          [
+            "combo",
+            19
+          ]
+        ],
+        "Objecion": [
+          [
+            "no",
+            99
+          ],
+          [
+            "caro",
+            60
+          ],
+          [
+            "me",
+            51
+          ],
+          [
+            "muy",
+            42
+          ],
+          [
+            "más",
+            40
+          ],
+          [
+            "precio",
+            37
+          ],
+          [
+            "barato",
+            25
+          ],
+          [
+            "original",
+            20
+          ],
+          [
+            "nada",
+            16
+          ],
+          [
+            "emojimolestia",
+            15
+          ],
+          [
+            "mercado",
+            11
+          ],
+          [
+            "pedido",
+            11
+          ]
+        ],
+        "PagoEnvio": [
+          [
+            "delivery",
+            42
+          ],
+          [
+            "envío",
+            36
+          ],
+          [
+            "aceptan",
+            25
+          ],
+          [
+            "envían",
+            21
+          ],
+          [
+            "montero",
+            20
+          ],
+          [
+            "porfa",
+            20
+          ],
+          [
+            "sale",
+            20
+          ],
+          [
+            "warnes",
+            19
+          ],
+          [
+            "entrega",
+            19
+          ],
+          [
+            "pago",
+            17
+          ],
+          [
+            "me",
+            17
+          ],
+          [
+            "pagar",
+            16
+          ]
+        ],
+        "Pregunta": [
+          [
+            "negro",
+            33
+          ],
+          [
+            "porfa",
+            32
+          ],
+          [
+            "azul",
+            30
+          ],
+          [
+            "piel",
+            29
+          ],
+          [
+            "cuero",
+            28
+          ],
+          [
+            "grasa",
+            27
+          ],
+          [
+            "combo",
+            26
+          ],
+          [
+            "sale",
+            25
+          ],
+          [
+            "bolso",
+            24
+          ],
+          [
+            "talla",
+            23
+          ],
+          [
+            "cuesta",
+            23
+          ],
+          [
+            "precio",
+            22
+          ]
+        ],
+        "Otros": [
+          [
+            "emojiinteres",
+            200
+          ],
+          [
+            "hola",
+            174
+          ],
+          [
+            "me",
+            163
+          ],
+          [
+            "saludos",
+            109
+          ],
+          [
+            "emojialegria",
+            105
+          ],
+          [
+            "no",
+            94
+          ],
+          [
+            "encanta",
+            69
+          ],
+          [
+            "tu",
+            58
+          ],
+          [
+            "sigo",
+            57
+          ],
+          [
+            "tiempo",
+            52
+          ],
+          [
+            "porfa",
+            49
+          ],
+          [
+            "linda",
+            45
+          ]
+        ]
+      },
+      "origin_counts": {
+        "gpt-4o-mini": 2334,
+        "tiktok-live": 172,
+        "semilla": 100
+      },
+      "style_by_label": {
+        "Pedido": {
+          "abreviaturas": 43,
+          "emojis": 7,
+          "letras_repetidas": 47,
+          "mayusculas": 9,
+          "mixto": 13,
+          "normal": 241
+        },
+        "Objecion": {
+          "abreviaturas": 31,
+          "emojis": 7,
+          "letras_repetidas": 10,
+          "mayusculas": 3,
+          "mixto": 7,
+          "normal": 207
+        },
+        "PagoEnvio": {
+          "abreviaturas": 36,
+          "emojis": 5,
+          "letras_repetidas": 11,
+          "mayusculas": 3,
+          "mixto": 9,
+          "normal": 188
+        },
+        "Pregunta": {
+          "abreviaturas": 73,
+          "emojis": 11,
+          "letras_repetidas": 21,
+          "mayusculas": 7,
+          "mixto": 3,
+          "normal": 415
+        },
+        "Otros": {
+          "abreviaturas": 44,
+          "emojis": 158,
+          "letras_repetidas": 151,
+          "mayusculas": 11,
+          "mixto": 30,
+          "normal": 805
+        }
+      }
+    },
+    "train_size": 2084,
+    "test_size": 522,
+    "train_counts": {
+      "Pedido": 288,
+      "Objecion": 212,
+      "PagoEnvio": 201,
+      "Pregunta": 424,
+      "Otros": 959
+    },
+    "test_counts": {
+      "Pedido": 72,
+      "Objecion": 53,
+      "PagoEnvio": 51,
+      "Pregunta": 106,
+      "Otros": 240
+    }
+  },
+  "production": {
+    "name": "naive_bayes",
+    "label": "Naive Bayes multinomial",
+    "config": {
+      "model": "naive_bayes",
+      "normalizer": "stem",
+      "stopword_list": "adjusted",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "hyperparameters": {
+        "alpha": 0.1,
+        "fit_prior": true
+      }
+    },
+    "cv_f1_macro": 0.8764
+  },
+  "models": [
+    {
+      "name": "naive_bayes",
+      "label": "Naive Bayes multinomial",
+      "config": {
+        "model": "naive_bayes",
+        "normalizer": "stem",
+        "stopword_list": "adjusted",
+        "ngram_range": [
+          1,
+          2
+        ],
+        "hyperparameters": {
+          "alpha": 0.1,
+          "fit_prior": true
+        }
+      },
+      "cv_f1_macro": 0.8764,
+      "cv_f1_macro_std": 0.0221,
+      "test": {
+        "accuracy": 0.8946,
+        "f1_macro": 0.8803,
+        "per_class": {
+          "Pedido": {
+            "precision": 0.9306,
+            "recall": 0.9306,
+            "f1": 0.9306,
+            "support": 72
+          },
+          "Objecion": {
+            "precision": 0.7895,
+            "recall": 0.8491,
+            "f1": 0.8182,
+            "support": 53
+          },
+          "PagoEnvio": {
+            "precision": 0.8704,
+            "recall": 0.9216,
+            "f1": 0.8952,
+            "support": 51
+          },
+          "Pregunta": {
+            "precision": 0.9101,
+            "recall": 0.7642,
+            "f1": 0.8308,
+            "support": 106
+          },
+          "Otros": {
+            "precision": 0.908,
+            "recall": 0.9458,
+            "f1": 0.9265,
+            "support": 240
+          }
+        },
+        "confusion_matrix": [
+          [
+            67,
+            0,
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            45,
+            0,
+            2,
+            6
+          ],
+          [
+            0,
+            0,
+            47,
+            1,
+            3
+          ],
+          [
+            2,
+            7,
+            5,
+            81,
+            11
+          ],
+          [
+            3,
+            5,
+            2,
+            3,
+            227
+          ]
+        ]
+      }
+    },
+    {
+      "name": "logistic_regression",
+      "label": "Regresión logística",
+      "config": {
+        "model": "logistic_regression",
+        "normalizer": "stem",
+        "stopword_list": "adjusted",
+        "ngram_range": [
+          1,
+          1
+        ],
+        "hyperparameters": {
+          "C": 5.0,
+          "class_weight": null
+        }
+      },
+      "cv_f1_macro": 0.8744,
+      "cv_f1_macro_std": 0.0218,
+      "test": {
+        "accuracy": 0.8927,
+        "f1_macro": 0.8704,
+        "per_class": {
+          "Pedido": {
+            "precision": 0.9565,
+            "recall": 0.9167,
+            "f1": 0.9362,
+            "support": 72
+          },
+          "Objecion": {
+            "precision": 0.7885,
+            "recall": 0.7736,
+            "f1": 0.781,
+            "support": 53
+          },
+          "PagoEnvio": {
+            "precision": 0.8519,
+            "recall": 0.902,
+            "f1": 0.8762,
+            "support": 51
+          },
+          "Pregunta": {
+            "precision": 0.8646,
+            "recall": 0.783,
+            "f1": 0.8218,
+            "support": 106
+          },
+          "Otros": {
+            "precision": 0.9163,
+            "recall": 0.9583,
+            "f1": 0.9369,
+            "support": 240
+          }
+        },
+        "confusion_matrix": [
+          [
+            66,
+            0,
+            0,
+            3,
+            3
+          ],
+          [
+            0,
+            41,
+            2,
+            4,
+            6
+          ],
+          [
+            0,
+            0,
+            46,
+            2,
+            3
+          ],
+          [
+            0,
+            8,
+            6,
+            83,
+            9
+          ],
+          [
+            3,
+            3,
+            0,
+            4,
+            230
+          ]
+        ]
+      }
+    },
+    {
+      "name": "baseline",
+      "label": "Línea base (clase más frecuente)",
+      "config": {
+        "model": "baseline",
+        "hyperparameters": {
+          "strategy": "most_frequent"
+        }
+      },
+      "cv_f1_macro": 0.1261,
+      "cv_f1_macro_std": 0.0001,
+      "test": {
+        "accuracy": 0.4598,
+        "f1_macro": 0.126,
+        "per_class": {
+          "Pedido": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 72
+          },
+          "Objecion": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 53
+          },
+          "PagoEnvio": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 51
+          },
+          "Pregunta": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 106
+          },
+          "Otros": {
+            "precision": 0.4598,
+            "recall": 1.0,
+            "f1": 0.6299,
+            "support": 240
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            72
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            53
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            51
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            106
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            240
+          ]
+        ]
+      }
+    }
+  ],
+  "experiments": [
+    {
+      "model": "naive_bayes",
+      "normalizer": "stem",
+      "stopword_list": "adjusted",
+      "ngram_range": "1-2",
+      "hyperparameters": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "cv_f1_macro": 0.8764,
+      "cv_f1_macro_std": 0.0221,
+      "cv_accuracy": 0.893
+    },
+    {
+      "model": "logistic_regression",
+      "normalizer": "stem",
+      "stopword_list": "adjusted",
+      "ngram_range": "1-1",
+      "hyperparameters": {
+        "C": 5.0,
+        "class_weight": null
+      },
+      "cv_f1_macro": 0.8744,
+      "cv_f1_macro_std": 0.0218,
+      "cv_accuracy": 0.8925
+    },
+    {
+      "model": "naive_bayes",
+      "normalizer": "stem",
+      "stopword_list": "adjusted",
+      "ngram_range": "1-1",
+      "hyperparameters": {
+        "alpha": 0.5,
+        "fit_prior": true
+      },
+      "cv_f1_macro": 0.8732,
+      "cv_f1_macro_std": 0.0173,
+      "cv_accuracy": 0.8901
+    },
+    {
+      "model": "logistic_regression",
+      "normalizer": "stem",
+      "stopword_list": "adjusted",
+      "ngram_range": "1-2",
+      "hyperparameters": {
+        "C": 5.0,
+        "class_weight": null
+      },
+      "cv_f1_macro": 0.8725,
+      "cv_f1_macro_std": 0.0209,
+      "cv_accuracy": 0.8911
+    },
+    {
+      "model": "naive_bayes",
+      "normalizer": "lemma",
+      "stopword_list": "adjusted",
+      "ngram_range": "1-2",
+      "hyperparameters": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "cv_f1_macro": 0.8706,
+      "cv_f1_macro_std": 0.0204,
+      "cv_accuracy": 0.8863
+    },
+    {
+      "model": "logistic_regression",
+      "normalizer": "lemma",
+      "stopword_list": "adjusted",
+      "ngram_range": "1-1",
+      "hyperparameters": {
+        "C": 5.0,
+        "class_weight": null
+      },
+      "cv_f1_macro": 0.8621,
+      "cv_f1_macro_std": 0.0194,
+      "cv_accuracy": 0.88
+    },
+    {
+      "model": "naive_bayes",
+      "normalizer": "lemma",
+      "stopword_list": "adjusted",
+      "ngram_range": "1-1",
+      "hyperparameters": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "cv_f1_macro": 0.8621,
+      "cv_f1_macro_std": 0.0201,
+      "cv_accuracy": 0.8796
+    },
+    {
+      "model": "logistic_regression",
+      "normalizer": "lemma",
+      "stopword_list": "adjusted",
+      "ngram_range": "1-2",
+      "hyperparameters": {
+        "C": 2.0,
+        "class_weight": "balanced"
+      },
+      "cv_f1_macro": 0.8575,
+      "cv_f1_macro_std": 0.0068,
+      "cv_accuracy": 0.8743
+    },
+    {
+      "model": "logistic_regression",
+      "normalizer": "stem",
+      "stopword_list": "spacy_full",
+      "ngram_range": "1-2",
+      "hyperparameters": {
+        "C": 5.0,
+        "class_weight": null
+      },
+      "cv_f1_macro": 0.828,
+      "cv_f1_macro_std": 0.0147,
+      "cv_accuracy": 0.8546
+    },
+    {
+      "model": "logistic_regression",
+      "normalizer": "stem",
+      "stopword_list": "spacy_full",
+      "ngram_range": "1-1",
+      "hyperparameters": {
+        "C": 2.0,
+        "class_weight": null
+      },
+      "cv_f1_macro": 0.8278,
+      "cv_f1_macro_std": 0.0121,
+      "cv_accuracy": 0.8546
+    },
+    {
+      "model": "naive_bayes",
+      "normalizer": "stem",
+      "stopword_list": "spacy_full",
+      "ngram_range": "1-2",
+      "hyperparameters": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "cv_f1_macro": 0.8263,
+      "cv_f1_macro_std": 0.0158,
+      "cv_accuracy": 0.8532
+    },
+    {
+      "model": "naive_bayes",
+      "normalizer": "stem",
+      "stopword_list": "spacy_full",
+      "ngram_range": "1-1",
+      "hyperparameters": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "cv_f1_macro": 0.8226,
+      "cv_f1_macro_std": 0.0152,
+      "cv_accuracy": 0.8498
+    },
+    {
+      "model": "naive_bayes",
+      "normalizer": "lemma",
+      "stopword_list": "spacy_full",
+      "ngram_range": "1-2",
+      "hyperparameters": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "cv_f1_macro": 0.8177,
+      "cv_f1_macro_std": 0.0169,
+      "cv_accuracy": 0.846
+    },
+    {
+      "model": "naive_bayes",
+      "normalizer": "lemma",
+      "stopword_list": "spacy_full",
+      "ngram_range": "1-1",
+      "hyperparameters": {
+        "alpha": 0.1,
+        "fit_prior": true
+      },
+      "cv_f1_macro": 0.8146,
+      "cv_f1_macro_std": 0.0152,
+      "cv_accuracy": 0.8426
+    },
+    {
+      "model": "logistic_regression",
+      "normalizer": "lemma",
+      "stopword_list": "spacy_full",
+      "ngram_range": "1-2",
+      "hyperparameters": {
+        "C": 5.0,
+        "class_weight": null
+      },
+      "cv_f1_macro": 0.8125,
+      "cv_f1_macro_std": 0.0254,
+      "cv_accuracy": 0.8412
+    },
+    {
+      "model": "logistic_regression",
+      "normalizer": "lemma",
+      "stopword_list": "spacy_full",
+      "ngram_range": "1-1",
+      "hyperparameters": {
+        "C": 2.0,
+        "class_weight": null
+      },
+      "cv_f1_macro": 0.811,
+      "cv_f1_macro_std": 0.0253,
+      "cv_accuracy": 0.8402
+    },
+    {
+      "model": "baseline",
+      "normalizer": "-",
+      "stopword_list": "-",
+      "ngram_range": "-",
+      "hyperparameters": {
+        "strategy": "most_frequent"
+      },
+      "cv_f1_macro": 0.1261,
+      "cv_f1_macro_std": 0.0001,
+      "cv_accuracy": 0.4602
+    }
+  ],
+  "factor_effects": {
+    "normalizer": {
+      "lemma": 0.8706,
+      "stem": 0.8764
+    },
+    "stopword_list": {
+      "adjusted": 0.8764,
+      "spacy_full": 0.828
+    },
+    "ngram_range": {
+      "1-1": 0.8744,
+      "1-2": 0.8764
+    },
+    "model": {
+      "logistic_regression": 0.8744,
+      "naive_bayes": 0.8764
+    }
+  },
+  "tfidf": {
+    "max_features": 5000,
+    "min_df": 2,
+    "max_df": 0.9,
+    "sublinear_tf": true
+  },
+  "vocabulary_size": 799,
+  "accuracy_by_phenomenon": [
+    {
+      "fenomeno": "mayusculas",
+      "n": 9,
+      "accuracy": 0.7778
+    },
+    {
+      "fenomeno": "abreviaturas",
+      "n": 44,
+      "accuracy": 0.7955
+    },
+    {
+      "fenomeno": "letras_repetidas",
+      "n": 45,
+      "accuracy": 0.8889
+    },
+    {
+      "fenomeno": "emojis",
+      "n": 29,
+      "accuracy": 0.8966
+    },
+    {
+      "fenomeno": "normal",
+      "n": 390,
+      "accuracy": 0.9077
+    },
+    {
+      "fenomeno": "mixto",
+      "n": 5,
+      "accuracy": 1.0
+    }
+  ],
+  "error_examples": [
+    {
+      "id": 1286,
+      "texto": "envío a Montero cuánto es?",
+      "real": "Pregunta",
+      "predicho": "PagoEnvio",
+      "probabilidad": 0.9874,
+      "fenomeno": "normal"
+    },
+    {
+      "id": 2579,
+      "texto": "jajaja, yo quiero uno!!",
+      "real": "Otros",
+      "predicho": "Pedido",
+      "probabilidad": 0.9806,
+      "fenomeno": "letras_repetidas"
+    },
+    {
+      "id": 1280,
+      "texto": "envio a Equipetrol cuánto es?",
+      "real": "Pregunta",
+      "predicho": "PagoEnvio",
+      "probabilidad": 0.9744,
+      "fenomeno": "normal"
+    },
+    {
+      "id": 938,
+      "texto": "me pasas el precio del 40?",
+      "real": "Pregunta",
+      "predicho": "Objecion",
+      "probabilidad": 0.9535,
+      "fenomeno": "normal"
+    },
+    {
+      "id": 228,
+      "texto": "mío el 5 😍😍",
+      "real": "Pedido",
+      "predicho": "Otros",
+      "probabilidad": 0.9145,
+      "fenomeno": "emojis"
+    },
+    {
+      "id": 1284,
+      "texto": "cuanto el delivry para mi en el 4to anillo?",
+      "real": "Pregunta",
+      "predicho": "Otros",
+      "probabilidad": 0.7613,
+      "fenomeno": "abreviaturas"
+    },
+    {
+      "id": 160,
+      "texto": "QUEREMOS EN NEGRO TALLA M!",
+      "real": "Pedido",
+      "predicho": "Pregunta",
+      "probabilidad": 0.7366,
+      "fenomeno": "mayusculas"
+    },
+    {
+      "id": 1287,
+      "texto": "cuanto sale el envió porfa?",
+      "real": "Pregunta",
+      "predicho": "PagoEnvio",
+      "probabilidad": 0.6823,
+      "fenomeno": "abreviaturas"
+    },
+    {
+      "id": 903,
+      "texto": "el negro cuanto porfavor?",
+      "real": "Pregunta",
+      "predicho": "Pedido",
+      "probabilidad": 0.6602,
+      "fenomeno": "abreviaturas"
+    },
+    {
+      "id": 281,
+      "texto": "LO QUIERO MUCHO",
+      "real": "Pedido",
+      "predicho": "Otros",
+      "probabilidad": 0.6439,
+      "fenomeno": "mayusculas"
+    },
+    {
+      "id": 1156,
+      "texto": "😳 es original o no?",
+      "real": "Pregunta",
+      "predicho": "Objecion",
+      "probabilidad": 0.6075,
+      "fenomeno": "emojis"
+    },
+    {
+      "id": 1158,
+      "texto": "original o no?",
+      "real": "Pregunta",
+      "predicho": "Objecion",
+      "probabilidad": 0.6075,
+      "fenomeno": "letras_repetidas"
+    }
+  ],
+  "top_terms": {
+    "Objecion": [
+      [
+        "car",
+        4.231
+      ],
+      [
+        "barat",
+        3.928
+      ],
+      [
+        "mas barat",
+        3.928
+      ],
+      [
+        "muy car",
+        3.901
+      ],
+      [
+        "emojimolestia",
+        3.462
+      ],
+      [
+        "elev",
+        3.266
+      ],
+      [
+        "poc",
+        3.191
+      ],
+      [
+        "no original",
+        3.155
+      ],
+      [
+        "fall",
+        3.119
+      ],
+      [
+        "elev preci",
+        3.088
+      ],
+      [
+        "contest",
+        3.074
+      ],
+      [
+        "estaf",
+        3.042
+      ]
+    ],
+    "Otros": [
+      [
+        "hol",
+        4.338
+      ],
+      [
+        "salud",
+        3.963
+      ],
+      [
+        "siguem",
+        3.64
+      ],
+      [
+        "sig",
+        3.498
+      ],
+      [
+        "emojiinteres emojiinteres",
+        3.432
+      ],
+      [
+        "tu",
+        3.361
+      ],
+      [
+        "hola",
+        3.354
+      ],
+      [
+        "lind",
+        3.141
+      ],
+      [
+        "encant",
+        3.119
+      ],
+      [
+        "me encant",
+        3.098
+      ],
+      [
+        "genial",
+        3.007
+      ],
+      [
+        "hermos",
+        2.919
+      ]
+    ],
+    "PagoEnvio": [
+      [
+        "acept",
+        4.134
+      ],
+      [
+        "recog",
+        3.896
+      ],
+      [
+        "delivery",
+        3.888
+      ],
+      [
+        "pag",
+        3.857
+      ],
+      [
+        "envi warn",
+        3.741
+      ],
+      [
+        "pag entreg",
+        3.629
+      ],
+      [
+        "entreg",
+        3.538
+      ],
+      [
+        "tig money",
+        3.522
+      ],
+      [
+        "tig",
+        3.522
+      ],
+      [
+        "money",
+        3.522
+      ],
+      [
+        "envi monter",
+        3.503
+      ],
+      [
+        "qr",
+        3.437
+      ]
+    ],
+    "Pedido": [
+      [
+        "mio",
+        4.566
+      ],
+      [
+        "mio bs",
+        4.136
+      ],
+      [
+        "sep",
+        3.988
+      ],
+      [
+        "me sep",
+        3.961
+      ],
+      [
+        "yo",
+        3.817
+      ],
+      [
+        "tom",
+        3.681
+      ],
+      [
+        "yo quier",
+        3.672
+      ],
+      [
+        "reservam",
+        3.494
+      ],
+      [
+        "me guard",
+        3.484
+      ],
+      [
+        "guard",
+        3.484
+      ],
+      [
+        "vin",
+        3.379
+      ],
+      [
+        "separam",
+        3.325
+      ]
+    ],
+    "Pregunta": [
+      [
+        "material",
+        3.949
+      ],
+      [
+        "cuer",
+        3.832
+      ],
+      [
+        "piel",
+        3.779
+      ],
+      [
+        "piel gras",
+        3.732
+      ],
+      [
+        "gras",
+        3.732
+      ],
+      [
+        "garant",
+        3.614
+      ],
+      [
+        "azul",
+        3.521
+      ],
+      [
+        "azul rey",
+        3.512
+      ],
+      [
+        "rey",
+        3.512
+      ],
+      [
+        "reloj",
+        3.493
+      ],
+      [
+        "tall",
+        3.298
+      ],
+      [
+        "celul",
+        3.237
+      ]
+    ]
+  }
+}
