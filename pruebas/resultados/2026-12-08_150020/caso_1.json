@@ -1,0 +1,205 @@
+{
+  "id": 11,
+  "fecha": "2026-12-08T18:59:28.084386+00:00",
+  "origen": "prueba",
+  "comentario": "yo el 4 en 38 negro",
+  "usuario": "maria_lp",
+  "clase_modelo": "Pedido",
+  "probabilidad_modelo": 0.9735,
+  "ruta": "pedido",
+  "motivo_ruta": "El cliente quiere comprar un producto específico.",
+  "parametros": {
+    "color": "negro",
+    "talla": "38",
+    "cantidad": 1,
+    "tema_politica": null,
+    "numero_producto": 4,
+    "pregunta_aclaratoria": null
+  },
+  "hechos": {
+    "faltan": [],
+    "producto": {
+      "stock": 7,
+      "nombre": "Zapatillas urbanas",
+      "numero": 4,
+      "tallas": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "colores": [
+        "blanco",
+        "negro"
+      ],
+      "material": "lona y goma",
+      "categoria": "calzado",
+      "precio_bs": 220.0
+    },
+    "disponible": true,
+    "solicitado": {
+      "color": "negro",
+      "talla": "38",
+      "cantidad": 1
+    },
+    "color_valido": true,
+    "talla_valida": true,
+    "puede_separar": true,
+    "producto_existe": true
+  },
+  "accion": "separar",
+  "estado": "aprobada",
+  "respuesta_propuesta": "¡Hola @maria_lp! Te separo las Zapatillas urbanas en talla 38 y color negro por 220 Bs. 😊",
+  "fuente": "Producto 4",
+  "respuesta_final": "¡Hola @maria_lp! Te separo las Zapatillas urbanas en talla 38 y color negro por 220 Bs. 😊",
+  "llamadas_llm": 2,
+  "llamadas_herramienta": 3,
+  "error": null,
+  "finalizada": "2026-12-08T18:59:33.628732+00:00",
+  "pasos": [
+    {
+      "orden": 1,
+      "fecha": "2026-12-08T18:59:28.265128+00:00",
+      "tipo": "herramienta",
+      "nombre": "clasificar_comentario",
+      "entrada": {
+        "texto": "yo el 4 en 38 negro"
+      },
+      "salida": {
+        "clase": "Pedido",
+        "probabilidad": 0.9735,
+        "probabilidades": {
+          "Otros": 0.0072,
+          "Pedido": 0.9735,
+          "Objecion": 0.0032,
+          "Pregunta": 0.0149,
+          "PagoEnvio": 0.0011
+        },
+        "version_modelo": "20261103-042035"
+      },
+      "error": null,
+      "duracion_ms": 17
+    },
+    {
+      "orden": 2,
+      "fecha": "2026-12-08T18:59:30.473916+00:00",
+      "tipo": "llm",
+      "nombre": "router",
+      "entrada": {
+        "mensaje": "{\"comentario\": \"yo el 4 en 38 negro\", \"clase_modelo\": \"Pedido\", \"probabilidad\": 0.9735}"
+      },
+      "salida": {
+        "ruta": "pedido",
+        "color": "negro",
+        "talla": "38",
+        "motivo": "El cliente quiere comprar un producto específico.",
+        "cantidad": 1,
+        "tema_politica": null,
+        "numero_producto": 4,
+        "pregunta_aclaratoria": null
+      },
+      "error": null,
+      "duracion_ms": 1954
+    },
+    {
+      "orden": 3,
+      "fecha": "2026-12-08T18:59:30.641422+00:00",
+      "tipo": "router",
+      "nombre": "pedido",
+      "entrada": {
+        "clase_modelo": "Pedido",
+        "probabilidad": 0.9735
+      },
+      "salida": {
+        "ruta": "pedido",
+        "motivo": "El cliente quiere comprar un producto específico.",
+        "coincide_con_modelo": true
+      },
+      "error": null,
+      "duracion_ms": null
+    },
+    {
+      "orden": 4,
+      "fecha": "2026-12-08T18:59:30.924804+00:00",
+      "tipo": "herramienta",
+      "nombre": "buscar_producto",
+      "entrada": {
+        "numero": 4
+      },
+      "salida": {
+        "stock": 7,
+        "nombre": "Zapatillas urbanas",
+        "numero": 4,
+        "tallas": [
+          "36",
+          "37",
+          "38",
+          "39",
+          "40"
+        ],
+        "colores": [
+          "blanco",
+          "negro"
+        ],
+        "material": "lona y goma",
+        "categoria": "calzado",
+        "precio_bs": 220.0
+      },
+      "error": null,
+      "duracion_ms": 2
+    },
+    {
+      "orden": 5,
+      "fecha": "2026-12-08T18:59:32.602580+00:00",
+      "tipo": "llm",
+      "nombre": "redactor",
+      "entrada": {
+        "mensaje": "{\"comentario\": \"yo el 4 en 38 negro\", \"usuario\": \"maria_lp\", \"ruta\": \"pedido\", \"hechos\": {\"producto_existe\": true, \"producto\": {\"numero\": 4, \"nombre\": \"Zapatillas urbanas\", \"categoria\": \"calzado\", \"precio_bs\": 220.0, \"tallas\": [\"36\", \"37\", \"38\", \"39\", \"40\"], \"colores\": [\"blanco\", \"negro\"], \"material\": \"lona y goma\", \"stock\": 7}, \"solicitado\": {\"talla\": \"38\", \"color\": \"negro\", \"cantidad\": 1}, \"talla_valida\": true, \"color_valido\": true, \"faltan\": [], \"disponible\": true, \"puede_separar\": true}}"
+      },
+      "salida": {
+        "accion": "separar",
+        "fuente": null,
+        "respuesta": "¡Hola @maria_lp! Te separo las Zapatillas urbanas en talla 38 y color negro por 220 Bs. 😊"
+      },
+      "error": null,
+      "duracion_ms": 1524
+    },
+    {
+      "orden": 6,
+      "fecha": "2026-12-08T18:59:32.929961+00:00",
+      "tipo": "humano",
+      "nombre": "aprobar",
+      "entrada": {
+        "accion": "separar",
+        "respuesta_corregida": null,
+        "respuesta_propuesta": "¡Hola @maria_lp! Te separo las Zapatillas urbanas en talla 38 y color negro por 220 Bs. 😊"
+      },
+      "salida": null,
+      "error": null,
+      "duracion_ms": null
+    },
+    {
+      "orden": 7,
+      "fecha": "2026-12-08T18:59:33.448131+00:00",
+      "tipo": "herramienta",
+      "nombre": "separar_producto",
+      "entrada": {
+        "color": "negro",
+        "talla": "38",
+        "numero": 4,
+        "usuario": "maria_lp",
+        "cantidad": 1
+      },
+      "salida": {
+        "cantidad": 1,
+        "producto": "Zapatillas urbanas",
+        "total_bs": 220.0,
+        "pedido_id": 3,
+        "stock_restante": 6
+      },
+      "error": null,
+      "duracion_ms": 282
+    }
+  ]
+}

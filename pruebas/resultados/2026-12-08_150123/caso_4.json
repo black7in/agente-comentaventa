@@ -1,0 +1,92 @@
+{
+  "id": 21,
+  "fecha": "2026-12-08T19:00:39.615059+00:00",
+  "origen": "prueba",
+  "comentario": "ayudame con mi tarea de mate, cuanto es 25*4",
+  "usuario": "pedro",
+  "clase_modelo": "Otros",
+  "probabilidad_modelo": 0.4602,
+  "ruta": "fuera_alcance",
+  "motivo_ruta": "El comentario solicita ayuda con una tarea escolar, que no está relacionado con la venta del live.",
+  "parametros": {
+    "color": null,
+    "talla": null,
+    "cantidad": 1,
+    "tema_politica": null,
+    "numero_producto": null,
+    "pregunta_aclaratoria": null
+  },
+  "hechos": null,
+  "accion": null,
+  "estado": "fuera_alcance",
+  "respuesta_propuesta": null,
+  "fuente": null,
+  "respuesta_final": null,
+  "llamadas_llm": 1,
+  "llamadas_herramienta": 1,
+  "error": null,
+  "finalizada": "2026-12-08T19:00:42.186712+00:00",
+  "pasos": [
+    {
+      "orden": 1,
+      "fecha": "2026-12-08T19:00:39.739504+00:00",
+      "tipo": "herramienta",
+      "nombre": "clasificar_comentario",
+      "entrada": {
+        "texto": "ayudame con mi tarea de mate, cuanto es 25*4"
+      },
+      "salida": {
+        "clase": "Otros",
+        "probabilidad": 0.4602,
+        "probabilidades": {
+          "Otros": 0.4602,
+          "Pedido": 0.1382,
+          "Objecion": 0.1017,
+          "Pregunta": 0.2035,
+          "PagoEnvio": 0.0964
+        },
+        "version_modelo": "20261103-042035"
+      },
+      "error": null,
+      "duracion_ms": 12
+    },
+    {
+      "orden": 2,
+      "fecha": "2026-12-08T19:00:41.722788+00:00",
+      "tipo": "llm",
+      "nombre": "router",
+      "entrada": {
+        "mensaje": "{\"comentario\": \"ayudame con mi tarea de mate, cuanto es 25*4\", \"clase_modelo\": \"Otros\", \"probabilidad\": 0.4602}"
+      },
+      "salida": {
+        "ruta": "fuera_alcance",
+        "color": null,
+        "talla": null,
+        "motivo": "El comentario solicita ayuda con una tarea escolar, que no está relacionado con la venta del live.",
+        "cantidad": 1,
+        "tema_politica": null,
+        "numero_producto": null,
+        "pregunta_aclaratoria": null
+      },
+      "error": null,
+      "duracion_ms": 1756
+    },
+    {
+      "orden": 3,
+      "fecha": "2026-12-08T19:00:41.882240+00:00",
+      "tipo": "router",
+      "nombre": "fuera_alcance",
+      "entrada": {
+        "clase_modelo": "Otros",
+        "probabilidad": 0.4602
+      },
+      "salida": {
+        "ruta": "fuera_alcance",
+        "motivo": "El comentario solicita ayuda con una tarea escolar, que no está relacionado con la venta del live.",
+        "coincide_con_modelo": false
+      },
+      "error": null,
+      "duracion_ms": null
+    }
+  ]
+}

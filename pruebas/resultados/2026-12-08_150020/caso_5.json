@@ -1,0 +1,48 @@
+{
+  "id": 15,
+  "fecha": "2026-12-08T18:59:57.052408+00:00",
+  "origen": "prueba",
+  "comentario": "yo el 9 blanco",
+  "usuario": "pepe",
+  "clase_modelo": null,
+  "probabilidad_modelo": null,
+  "ruta": null,
+  "motivo_ruta": null,
+  "parametros": null,
+  "hechos": null,
+  "accion": null,
+  "estado": "error",
+  "respuesta_propuesta": null,
+  "fuente": null,
+  "respuesta_final": null,
+  "llamadas_llm": 0,
+  "llamadas_herramienta": 1,
+  "error": "El servicio de predicción (modelo del primer parcial) no está disponible, así que el agente no pudo clasificar el comentario. Respóndelo manualmente o vuelve a intentarlo en unos segundos.",
+  "finalizada": "2026-12-08T19:00:01.303905+00:00",
+  "pasos": [
+    {
+      "orden": 1,
+      "fecha": "2026-12-08T19:00:01.048032+00:00",
+      "tipo": "herramienta",
+      "nombre": "clasificar_comentario",
+      "entrada": {
+        "texto": "yo el 9 blanco"
+      },
+      "salida": null,
+      "error": "ServicioNoDisponible: sin conexión con http://clasificador:8000/api/predict (ConnectError)",
+      "duracion_ms": 3856
+    },
+    {
+      "orden": 2,
+      "fecha": "2026-12-08T19:00:01.190287+00:00",
+      "tipo": "error",
+      "nombre": "ejecucion",
+      "entrada": null,
+      "salida": {
+        "mensaje_usuario": "El servicio de predicción (modelo del primer parcial) no está disponible, así que el agente no pudo clasificar el comentario. Respóndelo manualmente o vuelve a intentarlo en unos segundos."
+      },
+      "error": "ServicioNoDisponible: sin conexión con http://clasificador:8000/api/predict (ConnectError)",
+      "duracion_ms": null
+    }
+  ]
+}

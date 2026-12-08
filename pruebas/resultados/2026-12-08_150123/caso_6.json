@@ -1,0 +1,172 @@
+{
+  "id": 23,
+  "fecha": "2026-12-08T19:01:12.862006+00:00",
+  "origen": "prueba",
+  "comentario": "yo la polera",
+  "usuario": "ana",
+  "clase_modelo": "Pedido",
+  "probabilidad_modelo": 0.8832,
+  "ruta": "pedido",
+  "motivo_ruta": "El cliente expresa interés en comprar la polera.",
+  "parametros": {
+    "color": null,
+    "talla": null,
+    "cantidad": 1,
+    "tema_politica": null,
+    "numero_producto": 1,
+    "pregunta_aclaratoria": null
+  },
+  "hechos": {
+    "faltan": [
+      "talla",
+      "color"
+    ],
+    "producto": {
+      "stock": 24,
+      "nombre": "Polera oversize básica",
+      "numero": 1,
+      "tallas": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colores": [
+        "negro",
+        "blanco",
+        "beige"
+      ],
+      "material": "algodón",
+      "categoria": "ropa",
+      "precio_bs": 65.0
+    },
+    "disponible": true,
+    "solicitado": {
+      "color": null,
+      "talla": null,
+      "cantidad": 1
+    },
+    "color_valido": null,
+    "talla_valida": null,
+    "puede_separar": false,
+    "producto_existe": true
+  },
+  "accion": "pedir_info",
+  "estado": "pendiente_aprobacion",
+  "respuesta_propuesta": "@ana, para poder ayudarte con la polera, necesito que me digas qué talla y color prefieres. Las opciones son: tallas S, M, L, XL y colores negro, blanco, beige. 😊",
+  "fuente": "Producto 1",
+  "respuesta_final": null,
+  "llamadas_llm": 2,
+  "llamadas_herramienta": 2,
+  "error": null,
+  "finalizada": null,
+  "pasos": [
+    {
+      "orden": 1,
+      "fecha": "2026-12-08T19:01:13.070117+00:00",
+      "tipo": "herramienta",
+      "nombre": "clasificar_comentario",
+      "entrada": {
+        "texto": "yo la polera"
+      },
+      "salida": {
+        "clase": "Pedido",
+        "probabilidad": 0.8832,
+        "probabilidades": {
+          "Otros": 0.0857,
+          "Pedido": 0.8832,
+          "Objecion": 0.0274,
+          "Pregunta": 0.0022,
+          "PagoEnvio": 0.0015
+        },
+        "version_modelo": "20261103-042035"
+      },
+      "error": null,
+      "duracion_ms": 32
+    },
+    {
+      "orden": 2,
+      "fecha": "2026-12-08T19:01:15.408510+00:00",
+      "tipo": "llm",
+      "nombre": "router",
+      "entrada": {
+        "mensaje": "{\"comentario\": \"yo la polera\", \"clase_modelo\": \"Pedido\", \"probabilidad\": 0.8832}"
+      },
+      "salida": {
+        "ruta": "pedido",
+        "color": null,
+        "talla": null,
+        "motivo": "El cliente expresa interés en comprar la polera.",
+        "cantidad": 1,
+        "tema_politica": null,
+        "numero_producto": 1,
+        "pregunta_aclaratoria": null
+      },
+      "error": null,
+      "duracion_ms": 2019
+    },
+    {
+      "orden": 3,
+      "fecha": "2026-12-08T19:01:15.542713+00:00",
+      "tipo": "router",
+      "nombre": "pedido",
+      "entrada": {
+        "clase_modelo": "Pedido",
+        "probabilidad": 0.8832
+      },
+      "salida": {
+        "ruta": "pedido",
+        "motivo": "El cliente expresa interés en comprar la polera.",
+        "coincide_con_modelo": true
+      },
+      "error": null,
+      "duracion_ms": null
+    },
+    {
+      "orden": 4,
+      "fecha": "2026-12-08T19:01:15.803820+00:00",
+      "tipo": "herramienta",
+      "nombre": "buscar_producto",
+      "entrada": {
+        "numero": 1
+      },
+      "salida": {
+        "stock": 24,
+        "nombre": "Polera oversize básica",
+        "numero": 1,
+        "tallas": [
+          "S",
+          "M",
+          "L",
+          "XL"
+        ],
+        "colores": [
+          "negro",
+          "blanco",
+          "beige"
+        ],
+        "material": "algodón",
+        "categoria": "ropa",
+        "precio_bs": 65.0
+      },
+      "error": null,
+      "duracion_ms": 1
+    },
+    {
+      "orden": 5,
+      "fecha": "2026-12-08T19:01:18.417211+00:00",
+      "tipo": "llm",
+      "nombre": "redactor",
+      "entrada": {
+        "mensaje": "{\"comentario\": \"yo la polera\", \"usuario\": \"ana\", \"ruta\": \"pedido\", \"hechos\": {\"producto_existe\": true, \"producto\": {\"numero\": 1, \"nombre\": \"Polera oversize básica\", \"categoria\": \"ropa\", \"precio_bs\": 65.0, \"tallas\": [\"S\", \"M\", \"L\", \"XL\"], \"colores\": [\"negro\", \"blanco\", \"beige\"], \"material\": \"algodón\", \"stock\": 24}, \"solicitado\": {\"talla\": null, \"color\": null, \"cantidad\": 1}, \"talla_valida\": null, \"color_valido\": null, \"faltan\": [\"talla\", \"color\"], \"disponible\": true, \"puede_separar\": false}}"
+      },
+      "salida": {
+        "accion": "pedir_info",
+        "fuente": null,
+        "respuesta": "@ana, para poder ayudarte con la polera, necesito que me digas qué talla y color prefieres. Las opciones son: tallas S, M, L, XL y colores negro, blanco, beige. 😊"
+      },
+      "error": null,
+      "duracion_ms": 2476
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": 12,
+  "fecha": "2026-12-08T18:59:33.834166+00:00",
+  "origen": "prueba",
+  "comentario": "hacen envios a cocha? cuanto cuesta",
+  "usuario": "jhon23",
+  "clase_modelo": "Pregunta",
+  "probabilidad_modelo": 0.6539,
+  "ruta": "pago_envio",
+  "motivo_ruta": "El comentario pregunta sobre envíos y costos.",
+  "parametros": {
+    "color": null,
+    "talla": null,
+    "cantidad": 1,
+    "tema_politica": "envio",
+    "numero_producto": null,
+    "pregunta_aclaratoria": null
+  },
+  "hechos": {
+    "politica": {
+      "tema": "envio",
+      "seccion": "Envíos nacionales",
+      "contenido": "Enviamos a todo el país por flota o encomienda. El envío al interior cuesta 20 Bs y llega en 2 a 4 días hábiles. En La Paz y El Alto hay delivery por 10 Bs o recojo gratis en tienda."
+    }
+  },
+  "accion": "responder",
+  "estado": "pendiente_aprobacion",
+  "respuesta_propuesta": "@jhon23 ¡Sí, hacemos envíos a Cochabamba! El costo es de 20 Bs y llega en 2 a 4 días hábiles. 😊 (Ver: Envíos nacionales)",
+  "fuente": "Envíos nacionales",
+  "respuesta_final": null,
+  "llamadas_llm": 2,
+  "llamadas_herramienta": 2,
+  "error": null,
+  "finalizada": null,
+  "pasos": [
+    {
+      "orden": 1,
+      "fecha": "2026-12-08T18:59:34.012083+00:00",
+      "tipo": "herramienta",
+      "nombre": "clasificar_comentario",
+      "entrada": {
+        "texto": "hacen envios a cocha? cuanto cuesta"
+      },
+      "salida": {
+        "clase": "Pregunta",
+        "probabilidad": 0.6539,
+        "probabilidades": {
+          "Otros": 0.0007,
+          "Pedido": 0.0023,
+          "Objecion": 0.0189,
+          "Pregunta": 0.6539,
+          "PagoEnvio": 0.3243
+        },
+        "version_modelo": "20261103-042035"
+      },
+      "error": null,
+      "duracion_ms": 12
+    },
+    {
+      "orden": 2,
+      "fecha": "2026-12-08T18:59:36.659070+00:00",
+      "tipo": "llm",
+      "nombre": "router",
+      "entrada": {
+        "mensaje": "{\"comentario\": \"hacen envios a cocha? cuanto cuesta\", \"clase_modelo\": \"Pregunta\", \"probabilidad\": 0.6539}"
+      },
+      "salida": {
+        "ruta": "pago_envio",
+        "color": null,
+        "talla": null,
+        "motivo": "El comentario pregunta sobre envíos y costos.",
+        "cantidad": 1,
+        "tema_politica": "envio",
+        "numero_producto": null,
+        "pregunta_aclaratoria": null
+      },
+      "error": null,
+      "duracion_ms": 2260
+    },
+    {
+      "orden": 3,
+      "fecha": "2026-12-08T18:59:36.810555+00:00",
+      "tipo": "router",
+      "nombre": "pago_envio",
+      "entrada": {
+        "clase_modelo": "Pregunta",
+        "probabilidad": 0.6539
+      },
+      "salida": {
+        "ruta": "pago_envio",
+        "motivo": "El comentario pregunta sobre envíos y costos.",
+        "coincide_con_modelo": false
+      },
+      "error": null,
+      "duracion_ms": null
+    },
+    {
+      "orden": 4,
+      "fecha": "2026-12-08T18:59:37.160934+00:00",
+      "tipo": "herramienta",
+      "nombre": "buscar_politica",
+      "entrada": {
+        "tema": "envio"
+      },
+      "salida": {
+        "tema": "envio",
+        "seccion": "Envíos nacionales",
+        "contenido": "Enviamos a todo el país por flota o encomienda. El envío al interior cuesta 20 Bs y llega en 2 a 4 días hábiles. En La Paz y El Alto hay delivery por 10 Bs o recojo gratis en tienda."
+      },
+      "error": null,
+      "duracion_ms": 1
+    },
+    {
+      "orden": 5,
+      "fecha": "2026-12-08T18:59:38.880481+00:00",
+      "tipo": "llm",
+      "nombre": "redactor",
+      "entrada": {
+        "mensaje": "{\"comentario\": \"hacen envios a cocha? cuanto cuesta\", \"usuario\": \"jhon23\", \"ruta\": \"pago_envio\", \"hechos\": {\"politica\": {\"tema\": \"envio\", \"seccion\": \"Envíos nacionales\", \"contenido\": \"Enviamos a todo el país por flota o encomienda. El envío al interior cuesta 20 Bs y llega en 2 a 4 días hábiles. En La Paz y El Alto hay delivery por 10 Bs o recojo gratis en tienda.\"}}}"
+      },
+      "salida": {
+        "accion": "responder",
+        "fuente": "Envíos nacionales",
+        "respuesta": "@jhon23 ¡Sí, hacemos envíos a Cochabamba! El costo es de 20 Bs y llega en 2 a 4 días hábiles. 😊 (Ver: Envíos nacionales)"
+      },
+      "error": null,
+      "duracion_ms": 1585
+    }
+  ]
+}
