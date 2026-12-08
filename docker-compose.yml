@@ -4,8 +4,10 @@
 #                 El agente lo usa como herramienta vía POST /api/predict.
 #   db            PostgreSQL: catálogo, políticas de la tienda y registro del
 #                 agente (ejecuciones y pasos). Se inicializa con db/init.sql.
+#   agente        API del agente (FastAPI + OpenAI): router, especialistas,
+#                 cadena de prompts y aprobación del vendedor. Puerto 8002.
 #
-# Próximos servicios: agente (FastAPI + OpenAI), frontend (React).
+# Próximo servicio: frontend (React).
 
 services:
   db:
@@ -44,6 +46,25 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+
+  agente:
+    build: ./agente
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      DATABASE_URL: postgresql://agente:agente@db:5432/agente
+      CLASIFICADOR_URL: http://clasificador:8000
+      MAX_LLAMADAS_LLM: ${MAX_LLAMADAS_LLM:-2}
+      MAX_LLAMADAS_HERRAMIENTA: ${MAX_LLAMADAS_HERRAMIENTA:-3}
+    ports:
+      - "${AGENTE_PORT:-8002}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      # Solo para el arranque: si después se detiene el clasificador, el agente
+      # sigue vivo y responde con un error claro (caso de prueba 5).
+      clasificador:
+        condition: service_healthy
 
 volumes:
   pgdata:

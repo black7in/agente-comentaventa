@@ -42,16 +42,22 @@ CREATE TABLE IF NOT EXISTS ejecuciones (
     origen              TEXT NOT NULL CHECK (origen IN ('manual', 'live', 'prueba')),
     comentario          TEXT NOT NULL,
     usuario             TEXT,                -- autor del comentario en el live, si se conoce
-    -- Ruta elegida por el router.
+    clase_modelo        TEXT,                -- clase devuelta por el clasificador
+    probabilidad_modelo DOUBLE PRECISION,
+    -- Ruta elegida por el router (LLM) y su justificación.
     ruta                TEXT CHECK (ruta IN
                         ('pedido', 'pregunta', 'pago_envio', 'objecion',
                          'pedir_info', 'fuera_alcance', 'ignorar')),
-    clase_modelo        TEXT,                -- clase devuelta por el clasificador
-    probabilidad_modelo DOUBLE PRECISION,
+    motivo_ruta         TEXT,
+    parametros          JSONB,               -- datos extraídos: producto, talla, color, tema...
+    hechos              JSONB,               -- resultado de las herramientas del especialista
+    -- Acción que propone el agente; 'separar' solo se ejecuta si el vendedor aprueba.
+    accion              TEXT CHECK (accion IN ('responder', 'pedir_info', 'separar')),
     estado              TEXT NOT NULL DEFAULT 'en_curso' CHECK (estado IN
                         ('en_curso', 'pendiente_aprobacion', 'aprobada', 'corregida',
-                         'rechazada', 'pide_info', 'fuera_alcance', 'ignorada', 'error')),
+                         'rechazada', 'fuera_alcance', 'ignorada', 'error')),
     respuesta_propuesta TEXT,                -- borrador generado por el agente
+    fuente              TEXT,                -- sección de política o producto citado
     respuesta_final     TEXT,                -- lo que el vendedor aprobó o corrigió
     llamadas_llm        INTEGER NOT NULL DEFAULT 0,
     llamadas_herramienta INTEGER NOT NULL DEFAULT 0,
@@ -77,6 +83,22 @@ CREATE TABLE IF NOT EXISTS pasos (
     error        TEXT,
     duracion_ms  INTEGER,
     UNIQUE (ejecucion_id, orden)
+);
+
+-- Pedidos separados. Solo se crean cuando el vendedor aprueba la acción
+-- 'separar' propuesta por el agente (human in the loop).
+CREATE TABLE IF NOT EXISTS pedidos (
+    id              SERIAL PRIMARY KEY,
+    ejecucion_id    INTEGER NOT NULL UNIQUE REFERENCES ejecuciones(id),
+    fecha           TIMESTAMPTZ NOT NULL DEFAULT now(),
+    producto_id     INTEGER NOT NULL REFERENCES productos(id),
+    usuario         TEXT,
+    talla           TEXT,
+    color           TEXT,
+    cantidad        INTEGER NOT NULL CHECK (cantidad BETWEEN 1 AND 5),
+    precio_unitario NUMERIC(10, 2) NOT NULL,
+    estado          TEXT NOT NULL DEFAULT 'separado' CHECK (estado IN
+                    ('separado', 'pagado', 'cancelado'))
 );
 
 -- ---------------------------------------------------------------------------
